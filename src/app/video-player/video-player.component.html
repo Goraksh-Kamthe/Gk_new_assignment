@@ -1,0 +1,21 @@
+<div class="video-container">
+  <div #ytPlayer></div>
+
+  <div class="controls">
+    <button (click)="playVideo()">▶ Play</button>
+    <button (click)="pauseVideo()">⏸ Pause</button>
+    <button (click)="skip(-10)">⏪ -10s</button>
+    <button (click)="skip(10)">⏩ +10s</button>
+
+    <label>
+      Speed:
+      <select (change)="changeSpeed($event)">
+        <option *ngFor="let s of [0.5, 1, 1.25, 1.5, 2]" [value]="s">{{ s }}x</option>
+      </select>
+    </label>
+  </div>
+
+  <hr />
+
+  <video width="640" height="360" controls src="assets/sample.mp4"></video>
+</div>
